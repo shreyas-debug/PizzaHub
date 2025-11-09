@@ -1,0 +1,97 @@
+@model ePizzaHub.Repositories.Models.OrderModel
+@{
+    ViewData["Title"] = "Order Details | Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Order Details</h2>
+            <hr />
+            
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Order #@(Model.Id.Length > 8 ? Model.Id.Substring(0, 8) : Model.Id)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Order ID:</strong> @Model.Id
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Payment ID:</strong> @Model.PaymentId
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Order Date:</strong> @Model.CreatedDate.ToString("dd MMM yyyy, hh:mm tt")
+                        </div>
+                        <div class="col-md-6">
+                            <strong>User ID:</strong> @Model.UserId
+                        </div>
+                    </div>
+                    
+                    <hr />
+                    
+                    <h5 class="mt-4 mb-3">Delivery Address:</h5>
+                    <p>
+                        @Model.Street<br />
+                        @Model.Locality<br />
+                        @if (!string.IsNullOrEmpty(Model.City))
+                        {
+                            @Model.City<br />
+                        }
+                        @Model.ZipCode<br />
+                        <strong>Phone:</strong> @Model.PhoneNumber
+                    </p>
+                    
+                    <hr />
+                    
+                    <h5 class="mt-4 mb-3">Order Items:</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>@item.Name</td>
+                                    <td>@item.Description</td>
+                                    <td>@item.Quantity</td>
+                                    <td>₹@item.UnitPrice.ToString("N2")</td>
+                                    <td>₹@((item.UnitPrice * item.Quantity).ToString("N2"))</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4" class="text-right"><strong>Subtotal:</strong></td>
+                                <td><strong>₹@Model.Total.ToString("N2")</strong></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="text-right"><strong>Tax (5%):</strong></td>
+                                <td><strong>₹@Model.Tax.ToString("N2")</strong></td>
+                            </tr>
+                            <tr class="table-success">
+                                <td colspan="4" class="text-right"><strong>Grand Total:</strong></td>
+                                <td><strong>₹@Model.GrandTotal.ToString("N2")</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="btn btn-secondary">Back to Orders</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

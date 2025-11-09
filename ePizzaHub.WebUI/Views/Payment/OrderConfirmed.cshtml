@@ -1,0 +1,78 @@
+@model ePizzaHub.Repositories.Models.OrderModel
+@{
+    ViewData["Title"] = "Order Confirmed | ePizza Hub";
+    Layout = "_PublicLayout";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h2 class="text-success mb-3">Order Confirmed!</h2>
+                    <p class="lead">Thank you for your order. Your order has been placed successfully.</p>
+                    <p class="text-muted">Order ID: <strong>@Model.Id</strong></p>
+                    <hr class="my-4" />
+                    
+                    <div class="text-left">
+                        <h5 class="mb-3">Order Details</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Order Date:</strong> @Model.CreatedDate.ToString("dd MMM yyyy, hh:mm tt")
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Total Amount:</strong> ₹@Model.GrandTotal.ToString("##.#")
+                            </div>
+                        </div>
+                        
+                        <h6 class="mt-4 mb-3">Items Ordered:</h6>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Items)
+                                {
+                                    <tr>
+                                        <td>@item.Name</td>
+                                        <td>@item.Quantity</td>
+                                        <td>₹@item.UnitPrice.ToString("##.#")</td>
+                                        <td>₹@item.Total.ToString("##.#")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-right"><strong>Subtotal:</strong></td>
+                                    <td><strong>₹@Model.Total.ToString("##.#")</strong></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="text-right"><strong>Tax (5%):</strong></td>
+                                    <td><strong>₹@Model.Tax.ToString("##.#")</strong></td>
+                                </tr>
+                                <tr class="table-success">
+                                    <td colspan="3" class="text-right"><strong>Grand Total:</strong></td>
+                                    <td><strong>₹@Model.GrandTotal.ToString("##.#")</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-primary mr-2">Continue Shopping</a>
+                        <a href="@Url.Action("Index", "Order", new { area = "User" })" class="btn btn-outline-primary">View My Orders</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
